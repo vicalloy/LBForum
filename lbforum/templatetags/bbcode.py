@@ -55,6 +55,7 @@ class VideoTag(TagBase):
 
     def render_open(self, parser, node_index):
         video_url = self.get_contents_text(parser)
+        video_url = video_url.replace('"', '&quot;')
         self.skip_contents(parser)
         html = """
   <video controls="controls" preload="none">
